@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ietf-rfc-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-07-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "observability": {
+    "enabled": true
+  },
+
+  // Serve from a custom domain. Wrangler creates the DNS record and the
+  // certificate on deploy, provided the zone is in the same account.
+  "routes": [
+    {
+      "pattern": "rfc.banbanlab.xyz",
+      "custom_domain": true
+    }
+  ],
+
+  // Pre-built lookup index: STD/BCP membership, draft -> RFC mapping and
+  // sharded errata. Populated out-of-band by scripts/build-index.mjs, never
+  // written from the Worker itself.
+  "kv_namespaces": [
+    {
+      "binding": "RFC_INDEX",
+      "id": "ee42e5e8271a4d34abb56e54cfb27d33"
+    }
+  ]
+}

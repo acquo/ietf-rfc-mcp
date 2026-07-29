@@ -1,0 +1,30 @@
+{
+  "name": "ietf-rfc-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A remote MCP server for IETF RFCs, Internet-Drafts, STD/BCP series and errata — running on Cloudflare Workers",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "cf-typegen": "wrangler types",
+    "build-index": "node scripts/build-index.mjs",
+    "push-index": "node scripts/build-index.mjs --push",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@cfworker/json-schema": "^4.1.1",
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8",
+    "wrangler": "^4.107.0"
+  }
+}

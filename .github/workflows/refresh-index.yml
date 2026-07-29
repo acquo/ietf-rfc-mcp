@@ -1,0 +1,29 @@
+name: Refresh lookup index
+
+# The STD/BCP mapping and the errata set change as the RFC Editor publishes.
+# Rebuilding weekly keeps KV close enough to upstream without spending the
+# free-tier write allowance (a rebuild is ~101 writes; the daily limit is 1000).
+on:
+  schedule:
+    - cron: "17 6 * * 0" # Sundays, 06:17 UTC
+  workflow_dispatch: {}
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build and upload index
+        run: npm run push-index
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
